@@ -28,8 +28,27 @@ body.night #skyNight,body.night #moon,body.night #stars,body.night .nightOnly{op
 body.night #sun,body.night .dayOnlyScene{opacity:0}
 #land{transition:filter 1.2s}
 body.night #land{filter:brightness(.55) saturate(.85)}
-#halloween{opacity:0;transition:opacity .8s}
-body.halloween #halloween{opacity:1}
+#halloween,#lights,#advent{opacity:0;transition:opacity .8s}
+body.halloween #lights{opacity:1}
+body.halloween:not(.snow) #halloween{opacity:1}
+body.halloween.snow #advent{opacity:1}
+#skyWinter{opacity:0;transition:opacity 1.2s}
+body.snow #skyWinter{opacity:1}
+#winterAll{display:none}
+body.snow #winterAll{display:inline}
+body.snow #land{display:none}
+#winter{transition:filter 1.2s}
+body.night #winter{filter:brightness(.72) saturate(1.15) hue-rotate(-6deg)}
+.houseWin{fill:#fff3c9;transition:fill 1.2s}
+body.night .houseWin{fill:#ffd36b}
+.smoke{animation:smoke 6s ease-out infinite;opacity:0}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.75}100%{transform:translate(-40px,-140px) scale(1.8);opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.1,.92) rotate(3deg)}}
+.flake{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.9;animation:snowfall linear infinite;display:none}
+body.snow .flake{display:block}
+body.snow .leaf,body.snow .firefly{display:none}
+@keyframes snowfall{0%{transform:translate(0,0)}25%{transform:translate(25px,28vh)}50%{transform:translate(-10px,56vh)}75%{transform:translate(20px,84vh)}100%{transform:translate(0,112vh)}}
 .towerWin{fill:#4a3b55;transition:fill 1.2s}
 body.night .towerWin{fill:#ffcf6b}
 .pumpFace{fill:#7a3608;transition:fill 1s}
@@ -65,7 +84,20 @@ body.s4 #halo{animation-duration:1s}
 body.day #batSway{transform-origin:150px 46px;animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 body.day #batBob{animation:none}
-#batWrap.shake #bat{animation:shake .5s ease-in-out 3}
+#batWrap.shake #bat,#batWrap.shake #snowman{animation:shake .5s ease-in-out 3}
+#snowman{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2));display:none}
+body.snow #snowman{display:block}
+body.snow #bat{display:none}
+.sm{opacity:0;transition:opacity .7s}
+.sm.on{opacity:1}
+#smWave{transform-origin:188px 164px;animation:smwave 1.6s ease-in-out infinite}
+@keyframes smwave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-30deg)}}
+.sweat{animation:sweat 1.8s ease-in infinite}
+.sweat.d2{animation-delay:.9s}
+@keyframes sweat{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.4s ease-out infinite}
+.ripple.d2{animation-delay:1.2s}
+@keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 #wingL,#wingR{transition:transform .5s}
 #wingL{transform-origin:110px 195px}
@@ -218,6 +250,8 @@ input[type=text]{width:180px}
     <radialGradient id="gGlow"><stop offset="0" stop-color="#ffd25e" stop-opacity=".8"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="1600" height="900" fill="url(#gDay)"/>
+  <linearGradient id="gWinter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc6ee"/><stop offset=".6" stop-color="#cfe7f8"/><stop offset="1" stop-color="#f1f7fd"/></linearGradient>
+  <rect id="skyWinter" width="1600" height="900" fill="url(#gWinter)"/>
   <rect id="skyNight" width="1600" height="900" fill="url(#gNight)"/>
   <g id="stars"></g>
   <g id="sun">
@@ -282,9 +316,89 @@ input[type=text]{width:180px}
   </g>
 
   <!-- Halloween-Deko -->
-  <g id="halloween">
+  <!-- Winterlandschaft -->
+  <g id="winterAll">
+   <g id="winter">
+    <path d="M0 560 Q200 480 420 540 T860 520 T1300 500 T1600 530 V900 H0Z" fill="#dce8f5"/>
+    <g id="farPines"></g>
+    <path d="M0 640 Q250 575 520 630 T1050 610 T1600 600 V900H0Z" fill="#e9f1fa"/>
+    <path d="M1000 670 Q1280 490 1600 520 V900 H1000Z" fill="#f3f8fd"/>
+    <!-- Haus -->
+    <g>
+      <rect x="1455" y="340" width="26" height="60" fill="#8a4a3a"/>
+      <path d="M1451 344 q15 -12 34 0 v6 h-34z" fill="#fff"/>
+      <rect x="1318" y="418" width="176" height="124" rx="4" fill="#c8644a"/>
+      <path d="M1318 446 h176 M1318 474 h176 M1318 502 h176" stroke="#b5553d" stroke-width="3"/>
+      <path d="M1296 428 L1406 338 L1516 428 Z" fill="#8a4a3a"/>
+      <path d="M1290 432 L1406 332 L1522 432 q-14 12 -26 0 q-12 12 -24 2 q-14 10 -26 0 q-12 12 -26 0 q-12 10 -24 0 q-14 12 -26 0 q-12 10 -24 0 q-12 12 -26 -2 q-10 12 -20 0 z" fill="#ffffff"/>
+      <rect class="houseWin" x="1338" y="452" width="44" height="40" rx="5"/>
+      <path d="M1360 452 v40 M1338 472 h44" stroke="#8a4a3a" stroke-width="4"/>
+      <path d="M1334 494 h52 q-26 10 -52 0z" fill="#fff"/>
+      <rect x="1420" y="470" width="44" height="72" rx="20" fill="#6b3b2b"/>
+      <circle cx="1454" cy="508" r="3" fill="#f4c430"/>
+      <circle cx="1442" cy="488" r="11" fill="none" stroke="#3f7d5a" stroke-width="6"/>
+      <path d="M1437 497 l5 -4 l5 4" stroke="#e8505b" stroke-width="3" fill="none"/>
+      <circle class="smoke" cx="1468" cy="330" r="12" fill="#eef3f9"/>
+      <circle class="smoke" cx="1468" cy="330" r="12" fill="#eef3f9" style="animation-delay:-2s"/>
+      <circle class="smoke" cx="1468" cy="330" r="12" fill="#eef3f9" style="animation-delay:-4s"/>
+    </g>
+    <!-- Tanne rechts -->
+    <g transform="translate(1250 600)">
+      <rect x="-8" y="60" width="16" height="40" fill="#6b4a33"/>
+      <path d="M0 -90 L-55 70 H55Z" fill="#3f7d5a"/>
+      <path d="M0 -90 L-30 -10 q15 8 30 0 q15 8 30 0 Z" fill="#fff"/>
+      <path d="M-42 30 q20 10 42 2 q22 10 42 -2 l6 18 q-50 10 -96 0z" fill="#fff" opacity=".9"/>
+    </g>
+    <!-- Vordergrund -->
+    <path d="M0 730 Q400 668 800 705 T1600 690 V900 H0Z" fill="#f6faff"/>
+    <path d="M0 800 Q500 758 900 790 T1600 780 V900 H0Z" fill="#ffffff"/>
+    <path d="M140 830 q120 -20 240 0 M900 820 q140 -22 260 0 M1300 850 q100 -14 200 0" stroke="#d7e6f4" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- große Tanne links mit Wichteltür -->
+    <g transform="translate(130 0)">
+      <rect x="-22" y="700" width="44" height="200" fill="#6b4a33"/>
+      <path d="M0 120 L-120 380 H120Z" fill="#4f8a6e"/>
+      <path d="M0 260 L-160 560 H160Z" fill="#478063"/>
+      <path d="M0 420 L-190 740 H190Z" fill="#3f7d5a"/>
+      <path d="M0 120 L-50 230 q25 14 50 0 q25 14 50 0Z" fill="#fff"/>
+      <path d="M-120 380 q40 -22 80 -6 q40 -20 80 -4 q40 -18 80 10 l-8 -20 q-116 -30 -224 0z" fill="#fff"/>
+      <path d="M-160 560 q50 -24 100 -6 q50 -22 100 -4 q50 -20 120 10 l-10 -22 q-150 -34 -300 2z" fill="#fff"/>
+      <path d="M-190 740 q60 -26 120 -8 q60 -24 120 -4 q60 -20 140 12 l-10 -24 q-180 -36 -360 4z" fill="#fff"/>
+      <!-- Wichteltür -->
+      <rect x="-20" y="806" width="40" height="64" rx="20" fill="#d9534f"/>
+      <rect x="-14" y="812" width="28" height="56" rx="14" fill="none" stroke="#b8403c" stroke-width="2.5"/>
+      <circle cx="9" cy="842" r="3" fill="#f4c430"/>
+      <circle cx="0" cy="826" r="6" fill="#fff3c9"/>
+      <path d="M-26 872 h52 q-26 10 -52 0z" fill="#fff"/>
+    </g>
+    <!-- Schneehügel mit Glitzern -->
+    <g fill="#fff"><ellipse cx="700" cy="830" rx="120" ry="26"/><ellipse cx="1110" cy="845" rx="90" ry="20"/></g>
+    <g fill="#bfe1ff"><circle cx="660" cy="820" r="2.5"/><circle cx="730" cy="826" r="2"/><circle cx="1090" cy="838" r="2.5"/><circle cx="400" cy="800" r="2"/></g>
+   </g>
+   <g id="winterLit">
+     <circle class="nightOnly" cx="1360" cy="472" r="70" fill="url(#gGlow)"/>
+     <circle class="nightOnly" cx="130" cy="826" r="40" fill="url(#gGlow)"/>
+   </g>
+  </g>
+
+  <!-- Lichterkette -->
+  <g id="lights">
     <path id="garland" d="M-20 70 Q300 200 640 90 Q960 -5 1320 120 Q1480 170 1620 60" stroke="#5a3f2e" stroke-width="3" fill="none"/>
     <g id="bulbs"></g>
+  </g>
+
+  <!-- Advent -->
+  <g id="advent">
+    <g id="hangStars"></g>
+    <g id="treeLights"></g>
+    <g id="wreath" transform="translate(470 812)">
+      <ellipse class="nightOnly" cx="0" cy="-40" rx="140" ry="80" fill="url(#gGlow)"/>
+      <ellipse cx="0" cy="6" rx="104" ry="26" fill="#2f6b4c"/>
+      <g fill="#3f7d5a"></g>
+      <g id="candles"></g>
+    </g>
+  </g>
+
+  <g id="halloween">
     <g id="pumpkins"></g>
     <g transform="translate(298 300)">
       <line x1="0" y1="0" x2="0" y2="22" stroke="#5a3f2e" stroke-width="3"/>
@@ -404,6 +518,13 @@ input[type=text]{width:180px}
       <text class="zz" x="222" y="262" font-size="22">z</text><text class="zz" x="240" y="238" font-size="28">z</text><text class="zz" x="258" y="210" font-size="34">Z</text>
     </g>
   </svg>
+  <svg id="snowman" viewBox="0 0 300 330" aria-label="Schneemann">
+    <defs>
+      <radialGradient id="snowGrad" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f6f9fd"/><stop offset="1" stop-color="#d9e6f3"/></radialGradient>
+      <radialGradient id="puddleGrad" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#e9f5fd"/><stop offset="1" stop-color="#b9dbf3"/></radialGradient>
+    </defs>
+    <g id="smStates"></g>
+  </svg>
 </div>
 
 <!-- ================= HUD ================= -->
@@ -439,7 +560,8 @@ input[type=text]{width:180px}
 
 <div id="tools">
   <button class="tool" id="tDay" title="Tag / Nacht">🌙</button>
-  <button class="tool" id="tHallo" title="Halloween an/aus">🎃</button>
+  <button class="tool" id="tTheme" title="Figur wechseln">⛄</button>
+  <button class="tool" id="tHallo" title="Deko an/aus">🎃</button>
   <button class="tool" id="tMic" title="Mikrofon an/aus">🎤</button>
   <button class="tool" id="tSound" title="Ton an/aus">🔊</button>
   <button class="tool" id="tFull" title="Vollbild">⛶</button>
@@ -483,9 +605,12 @@ input[type=text]{width:180px}
       <div class="row"><label><span class="dot" style="background:var(--s4)"></span>Stufe 4 ab</label><input type="range" min="1" max="99" id="t4"><span class="val" id="t4v"></span></div>
       <div class="row"><button class="btn" id="calib">🤫 Ruhe messen (5 Sek.)</button></div>
       <p class="hint">„Ruhe messen“: Die Klasse arbeitet 5 Sekunden ganz normal leise. Danach werden die Grenzen automatisch passend gesetzt. Feinjustieren kannst du mit den Reglern.</p>
-      <div class="row"><label>Stufe steigt nach</label><input type="range" min="0.5" max="5" step="0.5" id="react"><span class="val" id="reactv"></span></div>
+      <div class="row"><label>Lautstärke bewerten über</label><input type="range" min="1" max="10" step="0.5" id="win"><span class="val" id="winv"></span></div>
+      <div class="row"><label>Stufe steigt frühestens nach</label><input type="range" min="0.5" max="6" step="0.5" id="react"><span class="val" id="reactv"></span></div>
       <div class="row"><label>Stufe sinkt nach</label><input type="range" min="1" max="10" step="0.5" id="calm"><span class="val" id="calmv"></span></div>
-      <p class="hint">So lösen kurze Geräusche (Husten, Stuhlrücken) keinen Alarm aus.</p>
+      <div class="row"><label>Immer nur eine Stufe auf einmal</label><label class="switch"><input type="checkbox" id="oneStep"><span></span></label></div>
+      <p class="hint">Die App reagiert nicht auf einzelne laute Momente, sondern darauf, ob es im eingestellten Zeitraum überwiegend laut war. Ein Kind, das kurz direkt am Tablet spricht, löst so keinen Alarm mehr aus. Mit „eine Stufe auf einmal“ geht es nie direkt von Grün auf Rot.</p>
+      <p class="hint">💡 Tipp: Das Tablet nicht aufs Pult legen, sondern dorthin, wo die Kinder arbeiten (z. B. Regal in der Raummitte). Wenn ein Kind zu dir kommt, hilft auch kurz der Pause-Knopf (Taste P).</p>
     </section>
 
     <section>
@@ -521,15 +646,19 @@ input[type=text]{width:180px}
 
     <section>
       <h3 style="margin-top:0">Allgemein</h3>
+      <div class="row"><label>Figur</label>
+        <div class="seg" id="segTheme"><button data-v="auto">Automatisch</button><button data-v="bat">🦇</button><button data-v="snow">⛄</button></div>
+      </div>
+      <p class="hint">Automatisch: Dezember bis Februar der Schneemann, sonst die Fledermaus.</p>
       <div class="row"><label>Ton</label><label class="switch"><input type="checkbox" id="soundOn"><span></span></label></div>
-      <p class="hint">Tasten: 1–4 Stufe · T Tag/Nacht · H Halloween · M Mikrofon · F Vollbild · P Pause · + / − Stern</p>
+      <p class="hint">Tasten: 1–4 Stufe · T Tag/Nacht · H Deko · S Figur · M Mikrofon · F Vollbild · P Pause · + / − Stern</p>
     </section>
   </div>
 </div>
 
 <div class="overlay" id="evalDialog">
   <div class="dialog">
-    <div style="font-size:26px;font-weight:900">Auswertung 🦇</div>
+    <div style="font-size:26px;font-weight:900">Auswertung <span class="figEmoji">🦇</span></div>
     <div id="evalBars"></div>
     <div id="evalStars"></div>
     <div id="evalMsg"></div>
@@ -539,7 +668,7 @@ input[type=text]{width:180px}
 
 <div class="overlay" id="goalDialog">
   <div class="dialog">
-    <div style="font-size:70px">🎉🦇🎉</div>
+    <div style="font-size:70px">🎉<span class="figEmoji">🦇</span>🎉</div>
     <div class="big">Geschafft!</div>
     <div style="font-size:22px;font-weight:800" id="goalText"></div>
     <div class="row" style="justify-content:center;margin-top:18px">
@@ -557,13 +686,17 @@ const KEY = "laermFledermaus.v1";
 const LABELS = ["", "Psst … super leise!", "Etwas zu laut", "Viel zu laut!", "Lärm-Alarm!"];
 const DEF = {night:true, halloween:true, sound:true, mode:"hand", t2:40, t3:58, t4:75, react:1.5, calm:3,
   timerOn:true, timerMin:20, goal:20, reward:"Spielpause", removeOn:false, diamonds:0,
-  g2:80, g1:50, redMax:5, pauseLabel:"Ich erkläre kurz", pauseIcon:"✋", ver:2};
+  g2:80, g1:50, redMax:5, pauseLabel:"Ich erkläre kurz", pauseIcon:"✋", ver:3,
+  theme:"auto", win:4, oneStep:true};
 let S = Object.assign({}, DEF);
 try { const raw = localStorage.getItem(KEY); if (raw) Object.assign(S, JSON.parse(raw)); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 
 let stage = 1;
-if (S.ver !== 2){ S.ver = 2; S.removeOn = false; S.timerMin = 20; }
+if ((S.ver||0) < 2){ S.removeOn = false; S.timerMin = 20; }
+if ((S.ver||0) < 3){ S.ver = 3; S.theme = "auto"; S.win = 4; S.oneStep = true; S.react = Math.max(+S.react||2, 2); }
+const hist = []; let robust = 0;
+const isSnow = () => S.theme === "snow" || (S.theme === "auto" && [11,0,1].includes(new Date().getMonth()));
 const ST = ["#5cc26b","#f4c430","#f39233","#e8505b"];
 let phase = {running:false, elapsed:0, total:S.timerMin*60, t:[0,0,0,0,0], pause:0};
 let paused = false;
@@ -611,7 +744,7 @@ const sndGoal = () => tone([523,659,784,1047,784,1047], 0.3, "triangle", 0.13);
   for (let i=1;i<26;i++){
     const p = gar.getPointAtLength(len*i/26);
     const g = document.createElementNS(NS,"g"); g.setAttribute("class","bulb"); g.style.color = cols[i%4];
-    g.innerHTML = `<rect x="${p.x-4}" y="${p.y}" width="8" height="6" fill="#5a3f2e"/><ellipse cx="${p.x}" cy="${p.y+15}" rx="8" ry="11" fill="${cols[i%4]}"/>`;
+    g.dataset.i = i; g.innerHTML = `<rect x="${p.x-4}" y="${p.y}" width="8" height="6" fill="#5a3f2e"/><ellipse cx="${p.x}" cy="${p.y+15}" rx="8" ry="11" fill="currentColor"/>`;
     bulbs.appendChild(g);
   }
   // Kürbisse
@@ -643,6 +776,49 @@ const sndGoal = () => tone([523,659,784,1047,784,1047], 0.3, "triangle", 0.13);
     f.style.animationDuration = (6+Math.random()*6)+"s"; f.style.animationDelay = (-Math.random()*8)+"s";
     fx.appendChild(f);
   }
+  for (let i=0;i<46;i++){
+    const f = document.createElement("div"); f.className="flake";
+    const sz = 3 + Math.random()*6; f.style.width = f.style.height = sz+"px";
+    f.style.left = (Math.random()*100)+"vw"; f.style.opacity = (.55 + Math.random()*.45).toFixed(2);
+    f.style.animationDuration = (10+Math.random()*12)+"s"; f.style.animationDelay = (-Math.random()*22)+"s";
+    fx.appendChild(f);
+  }
+  // ferne Tannen
+  const fp = $("farPines");
+  [[90,540,.7],[150,548,.55],[560,548,.6],[610,540,.8],[680,552,.5],[900,520,.65],[960,528,.5],[1180,512,.6]].forEach(([x,y,k]) => {
+    const g = document.createElementNS(NS,"g"); g.setAttribute("transform",`translate(${x} ${y}) scale(${k})`);
+    g.innerHTML = `<path d="M0 -90 L-34 20 H34Z" fill="#8fb3a6"/><path d="M0 -90 L-16 -40 q8 6 16 0 q8 6 16 0Z" fill="#fff"/>`;
+    fp.appendChild(g);
+  });
+  // hängende Sterne an der Lichterkette
+  const hs = $("hangStars");
+  [0.12,0.3,0.48,0.66,0.84].forEach((f,i) => {
+    const p = gar.getPointAtLength(len*f + len/52);
+    const L = 40 + (i%2)*30, cy = p.y + L;
+    const pts = []; for (let k=0;k<10;k++){ const r = k%2 ? 8 : 18, a = -Math.PI/2 + k*Math.PI/5; pts.push((p.x + r*Math.cos(a)).toFixed(1)+","+(cy + r*Math.sin(a)).toFixed(1)); }
+    const g = document.createElementNS(NS,"g");
+    g.innerHTML = `<line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${cy-16}" stroke="#c9a45a" stroke-width="1.5"/><polygon points="${pts.join(" ")}" fill="#ffd34f" stroke="#e6a92a" stroke-width="2" stroke-linejoin="round"/>`;
+    hs.appendChild(g);
+  });
+  // Lichter an der großen Tanne
+  const tl = $("treeLights"), tc = ["#ffd75e","#e8505b","#fff3c4","#7ee08a"];
+  [[130,300],[90,350],[170,345],[60,470],[130,450],[200,470],[110,520],[40,640],[120,610],[210,630],[160,690],[70,700]].forEach(([x,y],i) => {
+    const c = document.createElementNS(NS,"circle"); c.setAttribute("cx",x); c.setAttribute("cy",y); c.setAttribute("r",7);
+    c.setAttribute("fill",tc[i%4]); c.setAttribute("class","bulb twinkle"); c.style.color = tc[i%4]; c.style.animationDelay = (-i*0.37)+"s";
+    tl.appendChild(c);
+  });
+  // Adventskranz
+  const wr = $("wreath").querySelector("g");
+  for (let k=0;k<22;k++){
+    const a = k/22*Math.PI*2, x = Math.cos(a)*92, y = 6 + Math.sin(a)*20;
+    const e = document.createElementNS(NS,"ellipse"); e.setAttribute("cx",x.toFixed(1)); e.setAttribute("cy",y.toFixed(1));
+    e.setAttribute("rx",22); e.setAttribute("ry",11); e.setAttribute("transform",`rotate(${(a*57.3+90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`);
+    e.setAttribute("fill", k%2 ? "#3f7d5a" : "#4f8a6e"); wr.appendChild(e);
+  }
+  [[-70,18],[-20,24],[40,24],[86,14],[-90,-2],[60,-6]].forEach(([x,y]) => {
+    const b = document.createElementNS(NS,"circle"); b.setAttribute("cx",x); b.setAttribute("cy",y); b.setAttribute("r",6); b.setAttribute("fill","#e8505b"); wr.appendChild(b);
+  });
+  renderCandles();
   setInterval(() => {
     if (!S.night || Math.random() < .5) return;
     const s = document.createElement("div"); s.className = "shooting";
@@ -650,6 +826,114 @@ const sndGoal = () => tone([523,659,784,1047,784,1047], 0.3, "triangle", 0.13);
     fx.appendChild(s); setTimeout(() => s.remove(), 1400);
   }, 9000);
 })();
+
+function adventCount(d = new Date()){
+  const m = d.getMonth();
+  if (m === 0 || m === 1) return 4;
+  const a4 = new Date(d.getFullYear(), 11, 24);
+  while (a4.getDay() !== 0) a4.setDate(a4.getDate() - 1);
+  let n = 0;
+  for (let k=3;k>=0;k--){ const sd = new Date(a4); sd.setDate(a4.getDate() - 7*k); if (d >= sd) n++; }
+  return n;
+}
+function renderCandles(){
+  const lit = adventCount(), xs = [-66,-22,22,66], ys = [-4,2,2,-4];
+  $("candles").innerHTML = xs.map((x,i) => {
+    const y = ys[i], on = i < lit;
+    return `<rect x="${x-9}" y="${y-58}" width="18" height="58" rx="4" fill="${i%2 ? "#f4e9da" : "#e8505b"}"/>
+      <rect x="${x-9}" y="${y-58}" width="18" height="8" rx="4" fill="${i%2 ? "#fffaf2" : "#f2737c"}"/>
+      <path d="M${x} ${y-58} v-7" stroke="#3b2a3f" stroke-width="2"/>
+      ${on ? `<circle class="nightOnly" cx="${x}" cy="${y-76}" r="26" fill="url(#gGlow)"/><path class="flame" d="M${x} ${y-90} q9 12 0 22 q-9 -10 0 -22z" fill="#ffb627"/><path class="flame" d="M${x} ${y-82} q4 6 0 12 q-4 -6 0 -12z" fill="#fff3a8"/>` : ""}`;
+  }).join("");
+}
+
+/* ---------- Schneemann ---------- */
+const COAL = "#3b2a3f", EDGE = "#c3d6ea";
+function drip(x,y,l){ return `<path d="M${x-6} ${y} Q${x-7} ${y+l} ${x} ${y+l+6} Q${x+7} ${y+l} ${x+6} ${y} Z" fill="#fff" stroke="${EDGE}" stroke-width="2"/>`; }
+function smFace(kind){
+  const eyes = kind === "shock"
+    ? `<circle cx="135" cy="94" r="10" fill="#fff" stroke="${COAL}" stroke-width="2.5"/><circle cx="165" cy="94" r="10" fill="#fff" stroke="${COAL}" stroke-width="2.5"/><circle cx="135" cy="96" r="4.5" fill="${COAL}"/><circle cx="165" cy="96" r="4.5" fill="${COAL}"/>`
+    : `<circle cx="136" cy="94" r="6" fill="${COAL}"/><circle cx="164" cy="94" r="6" fill="${COAL}"/><circle cx="138" cy="92" r="2" fill="#fff"/><circle cx="166" cy="92" r="2" fill="#fff"/>`;
+  const brows = kind === "worry" ? `<path d="M126 82 l14 -4 M174 82 l-14 -4" stroke="${COAL}" stroke-width="3" stroke-linecap="round"/>`
+              : kind === "shock" ? `<path d="M124 78 q11 -8 22 -2 M176 78 q-11 -8 -22 -2" stroke="${COAL}" stroke-width="3" fill="none" stroke-linecap="round"/>` : "";
+  const mouthPts = kind === "happy" ? [[133,114],[140,120],[150,122],[160,120],[167,114]]
+                 : kind === "worry" ? [[134,121],[142,118],[150,121],[158,118],[166,121]] : null;
+  const mouth = mouthPts ? mouthPts.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${COAL}"/>`).join("")
+              : `<ellipse cx="150" cy="122" rx="6" ry="8" fill="${COAL}"/>`;
+  const cheeks = kind === "shock" ? "" : `<ellipse cx="122" cy="108" rx="7" ry="4.5" fill="#f59fb5" opacity=".7"/><ellipse cx="178" cy="108" rx="7" ry="4.5" fill="#f59fb5" opacity=".7"/>`;
+  const nose = `<path d="M150 102 L186 108 L150 114 Z" fill="#f39233"/><path d="M162 105 l2 5 M172 106 l1 4" stroke="#d9772a" stroke-width="1.6"/>`;
+  return brows + eyes + cheeks + nose + mouth;
+}
+function smHat(){
+  return `<ellipse cx="150" cy="70" rx="40" ry="8" fill="#3b3550"/><rect x="126" y="28" width="48" height="44" rx="6" fill="#3b3550"/>
+    <rect x="126" y="56" width="48" height="10" fill="#e8505b"/>
+    <ellipse cx="166" cy="56" rx="7" ry="4" fill="#3f7d5a" transform="rotate(-25 166 56)"/><ellipse cx="174" cy="58" rx="7" ry="4" fill="#3f7d5a" transform="rotate(25 174 58)"/>
+    <circle cx="169" cy="61" r="3" fill="#c73a45"/><circle cx="173" cy="62" r="3" fill="#c73a45"/>`;
+}
+function smArm(side, ang, wave){
+  const d = side === "L" ? "M112 164 L64 132 M84 145 L74 126 M84 145 L64 150" : "M188 164 L236 132 M216 145 L226 126 M216 145 L236 150";
+  const o = side === "L" ? "112 164" : "188 164";
+  const g = `<g transform="rotate(${ang} ${o})"><path d="${d}" stroke="#7a4b2a" stroke-width="6" stroke-linecap="round" fill="none"/></g>`;
+  return wave ? `<g id="smWave">${g}</g>` : g;
+}
+function snowman(p){
+  const T = y => 300 - (300 - y) * p.sy;
+  const by = T(245), my = T(168), hy = T(102) + (p.headDrop||0);
+  let o = "";
+  o += p.puddle ? `<ellipse cx="150" cy="298" rx="${p.puddle}" ry="${p.puddle*.14}" fill="url(#puddleGrad)" stroke="#a9cfee" stroke-width="2"/><ellipse cx="${150-p.puddle*.45}" cy="295" rx="${p.puddle*.18}" ry="3" fill="#fff" opacity=".7"/>`
+                : `<ellipse cx="150" cy="300" rx="72" ry="9" fill="rgba(70,100,140,.18)"/>`;
+  if (p.blob) o += `<path d="M58 299 Q66 270 104 280 Q150 262 196 280 Q234 270 242 299 Z" fill="#fff" stroke="${EDGE}" stroke-width="2"/>`;
+  o += `<g transform="translate(0 ${my-168})">${smArm("L", p.armL, false)}${smArm("R", p.armR, p.wave)}</g>`;
+  o += `<ellipse cx="150" cy="${by}" rx="${58*p.sx}" ry="${58*p.sy}" fill="url(#snowGrad)" stroke="${EDGE}" stroke-width="2"/>`;
+  o += `<ellipse cx="150" cy="${my}" rx="${42*(1+(p.sx-1)*.6)}" ry="${42*Math.max(p.sy,.8)}" fill="url(#snowGrad)" stroke="${EDGE}" stroke-width="2"/>`;
+  o += (p.drips||[]).map(([x,y,l,ref]) => drip(x, (ref==="b"?by:ref==="m"?my:hy) + y, l)).join("");
+  o += `<circle cx="150" cy="${my-12}" r="4.5" fill="${COAL}"/><circle cx="150" cy="${my+10}" r="4.5" fill="${COAL}"/><circle cx="150" cy="${by-22*p.sy}" r="4.5" fill="${COAL}"/>`;
+  o += `<g transform="translate(0 ${hy-102})">`;
+  o += `<circle cx="150" cy="102" r="36" fill="url(#snowGrad)" stroke="${EDGE}" stroke-width="2"/>`;
+  o += `<rect x="113" y="132" width="74" height="15" rx="7.5" fill="#e8505b"/><path d="M128 132 v15 M146 132 v15 M164 132 v15" stroke="#fff" stroke-width="4" opacity=".85"/>`;
+  o += `<g transform="rotate(14 168 140)"><rect x="160" y="138" width="16" height="40" rx="6" fill="#e8505b"/><path d="M160 158 h16 M160 168 h16" stroke="#fff" stroke-width="4" opacity=".85"/></g>`;
+  o += smFace(p.face);
+  o += `<g transform="translate(${p.hatDx||0} ${p.hatDy||0}) rotate(${p.hatRot} 150 70)">${smHat()}</g>`;
+  if (p.sweat) o += `<path class="sweat" d="M194 78 q-6 10 0 14 q6 -4 0 -14z" fill="#8fd3ff"/><path class="sweat d2" d="M108 84 q-6 10 0 14 q6 -4 0 -14z" fill="#8fd3ff"/>`;
+  o += `</g>`;
+  return o;
+}
+function puddleSnowman(){
+  return `<path d="M24 290 Q30 258 78 262 Q108 242 150 252 Q196 240 222 262 Q272 258 278 290 Q246 312 150 308 Q54 312 24 290 Z" fill="url(#puddleGrad)" stroke="#a9cfee" stroke-width="2.5"/>
+    <path d="M64 286 Q70 266 104 270 Q150 256 196 270 Q230 266 236 286 Q200 298 150 296 Q100 298 64 286 Z" fill="#fff" opacity=".85"/>
+    <ellipse class="ripple" cx="88" cy="292" rx="16" ry="4" fill="none" stroke="#fff" stroke-width="2"/>
+    <ellipse class="ripple d2" cx="214" cy="290" rx="16" ry="4" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M40 268 L92 246 M58 260 L52 244" stroke="#7a4b2a" stroke-width="6" stroke-linecap="round"/>
+    <path d="M206 276 L264 270 M240 272 L250 258" stroke="#7a4b2a" stroke-width="6" stroke-linecap="round"/>
+    <g transform="rotate(-8 112 276)"><rect x="80" y="268" width="64" height="13" rx="6.5" fill="#e8505b"/><path d="M96 268 v13 M114 268 v13 M130 268 v13" stroke="#fff" stroke-width="4" opacity=".85"/></g>
+    <g transform="translate(78 156) rotate(24 150 70)">${smHat()}</g>
+    <path d="M128 266 q8 6 16 0 M156 266 q8 6 16 0" stroke="${COAL}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M124 262 l16 -6 M176 262 l-16 -6" stroke="${COAL}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 272 L180 280 L150 284 Z" fill="#f39233"/>
+    ${[[136,296],[143,292],[150,291],[157,292],[164,296]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${COAL}"/>`).join("")}
+    <path class="drop" d="M131 272 q-6 10 0 13 q6 -3 0 -13z" fill="#8fd3ff"/><path class="drop d2" d="M169 272 q-6 10 0 13 q6 -3 0 -13z" fill="#8fd3ff"/>`;
+}
+(function buildSnowman(){
+  const st = [
+    snowman({sy:1, sx:1, puddle:0, face:"happy", hatRot:-5, armL:0, armR:0, wave:true}),
+    snowman({sy:.9, sx:1.05, puddle:92, face:"worry", hatRot:-12, hatDx:-3, armL:-22, armR:22, sweat:true,
+             drips:[[100,10,12,"b"],[196,18,16,"b"],[124,22,8,"m"]]}),
+    snowman({sy:.74, sx:1.15, puddle:124, blob:true, headDrop:4, face:"shock", hatRot:-30, hatDx:-16, hatDy:8, armL:-48, armR:46, sweat:true,
+             drips:[[92,8,18,"b"],[150,48,10,"b"],[206,14,22,"b"],[118,20,14,"m"],[180,24,12,"m"],[124,26,8,"h"]]}),
+    puddleSnowman()
+  ];
+  $("smStates").innerHTML = st.map((g,i) => `<g class="sm" id="sm${i+1}">${g}</g>`).join("");
+})();
+function miniSnow(n){
+  if (n === 4) return `<svg viewBox="0 0 60 60"><path d="M6 44 Q10 34 22 36 Q30 30 38 35 Q50 33 54 44 Q44 52 30 51 Q16 52 6 44Z" fill="#e1f1fc" stroke="#a9cfee" stroke-width="1.5"/><path d="M20 40 q3 2 6 0 M34 40 q3 2 6 0" stroke="${COAL}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M30 42 l9 2 l-9 2z" fill="#f39233"/><path d="M24 48 q6 -3 12 0" stroke="${COAL}" stroke-width="1.8" fill="none"/></svg>`;
+  const eyes = n === 3 ? `<circle cx="24" cy="31" r="4" fill="#fff" stroke="${COAL}" stroke-width="1.4"/><circle cx="36" cy="31" r="4" fill="#fff" stroke="${COAL}" stroke-width="1.4"/><circle cx="24" cy="32" r="1.8" fill="${COAL}"/><circle cx="36" cy="32" r="1.8" fill="${COAL}"/>`
+                       : `<circle cx="24" cy="31" r="2.6" fill="${COAL}"/><circle cx="36" cy="31" r="2.6" fill="${COAL}"/>`;
+  const mouth = n === 1 ? `<path d="M24 41 Q30 46 36 41" stroke="${COAL}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+              : n === 2 ? `<path d="M24 43 q3 -2 6 0 q3 2 6 0" stroke="${COAL}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+              : `<ellipse cx="30" cy="43" rx="2.6" ry="3.4" fill="${COAL}"/>`;
+  const drips = n === 2 ? `<path d="M15 42 q-2 6 1 8 q3 -2 1 -8z" fill="#8fd3ff"/>` : n === 3 ? `<path d="M14 40 q-3 8 1 10 q4 -2 1 -10z M46 42 q-3 8 1 10 q4 -2 1 -10z" fill="#8fd3ff"/>` : "";
+  return `<svg viewBox="0 0 60 60"><circle cx="30" cy="36" r="17" fill="#fff" stroke="${EDGE}" stroke-width="1.5"/><rect x="20" y="6" width="20" height="16" rx="2" fill="#3b3550"/><rect x="20" y="16" width="20" height="4" fill="#e8505b"/><ellipse cx="30" cy="22" rx="16" ry="3" fill="#3b3550"/>${eyes}<path d="M30 35 l11 2 l-11 2z" fill="#f39233"/>${mouth}${drips}</svg>`;
+}
 
 /* ---------- Stufen-Buttons ---------- */
 function miniFace(n){
@@ -681,7 +965,25 @@ const LOOKS = {
   d3:["eWide","mO","wingsOpen","branch"],
   d4:["eClosed","mPlain","streams","tearsD","wingsFold","branch"]
 };
+let lastTheme = null;
 function render(){
+  const snow = isSnow();
+  document.body.classList.toggle("snow", snow);
+  if (lastTheme !== snow){
+    lastTheme = snow;
+    document.querySelectorAll(".sbtn").forEach(b => b.innerHTML = snow ? miniSnow(+b.dataset.n) : miniFace(+b.dataset.n));
+    const cols = snow ? ["#ffd75e","#e8505b","#fff3c4","#7ee08a"] : ["#ff9a3c","#b07cff","#ffd75e","#7ee08a"];
+    document.querySelectorAll("#bulbs .bulb").forEach(g => g.style.color = cols[(+g.dataset.i)%4]);
+    const name = snow ? "Lärm-Schneemann" : "Lärm-Fledermaus";
+    $("title").textContent = name; document.title = name;
+    document.querySelectorAll(".figEmoji").forEach(e => e.textContent = snow ? "⛄" : "🦇");
+    renderCandles();
+  }
+  for (let i=1;i<=4;i++) $("sm"+i).classList.toggle("on", stage===i);
+  $("tTheme").textContent = snow ? "🦇" : "⛄";
+  $("tTheme").title = snow ? "Zur Fledermaus wechseln" : "Zum Schneemann wechseln";
+  $("tHallo").textContent = snow ? "🕯️" : "🎃";
+  $("tHallo").title = snow ? "Advent-Deko an/aus" : "Halloween-Deko an/aus";
   document.body.classList.toggle("night", S.night);
   document.body.classList.toggle("day", !S.night);
   document.body.classList.toggle("halloween", S.halloween);
@@ -719,7 +1021,7 @@ $("batWrap").addEventListener("click", e => {
   ac(); sndPop();
   for (let i=0;i<5;i++){
     const h = document.createElement("div"); h.className="heart";
-    h.textContent = ["💜","💖","🧡","💛"][i%4];
+    h.textContent = (isSnow() ? ["❄️","💙","🤍","⭐"] : ["💜","💖","🧡","💛"])[i%4];
     h.style.left = (e.clientX + (Math.random()*60-30))+"px"; h.style.top = (e.clientY + (Math.random()*30-15))+"px";
     h.style.setProperty("--dx", (Math.random()*120-60)+"px"); h.style.animationDelay = (i*0.08)+"s";
     document.body.appendChild(h); setTimeout(() => h.remove(), 1900);
@@ -836,7 +1138,7 @@ function renderPauseBtn(){
   $("pauseTxt").textContent = paused ? "Weiter" : (S.pauseLabel || "Pause");
 }
 function setPaused(v){
-  paused = v; upAcc = 0; downAcc = 0;
+  paused = v; upAcc = 0; downAcc = 0; hist.length = 0;
   document.body.classList.toggle("paused", paused);
   $("stageLabel").textContent = paused ? `${S.pauseIcon} ${S.pauseLabel || "Pause"}` : LABELS[stage];
   renderPauseBtn(); renderTimer();
@@ -890,9 +1192,14 @@ function micLoop(){
   level += (raw - level) * 0.12;
   const now = performance.now(), dt = (now - lastMic)/1000; lastMic = now;
   if (calibrating){ calibrating.sum += level; calibrating.n++; }
+  // robuster Wert: 40. Perzentil der letzten Sekunden -> es muss überwiegend (über 60 % der Zeit) laut sein
+  hist.push([now, level]);
+  const cut = now - S.win*1000; while (hist.length && hist[0][0] < cut) hist.shift();
+  const vals = hist.map(h => h[1]).sort((a,b) => a-b);
+  robust = vals.length ? vals[Math.floor(vals.length*0.4)] : level;
   if (S.mode === "mic" && !paused && now > manualHoldUntil){
-    const target = level >= S.t4 ? 4 : level >= S.t3 ? 3 : level >= S.t2 ? 2 : 1;
-    if (target > stage){ upAcc += dt; downAcc = 0; if (upAcc >= S.react){ upAcc = 0; setStage(target); } }
+    const target = robust >= S.t4 ? 4 : robust >= S.t3 ? 3 : robust >= S.t2 ? 2 : 1;
+    if (target > stage){ upAcc += dt; downAcc = 0; if (upAcc >= S.react){ upAcc = 0; setStage(S.oneStep ? stage+1 : target); } }
     else if (target < stage){ downAcc += dt; upAcc = 0; if (downAcc >= S.calm){ downAcc = 0; setStage(stage-1); } }
     else { upAcc = 0; downAcc = 0; }
   }
@@ -901,7 +1208,7 @@ function micLoop(){
 }
 function updateMeters(){
   document.querySelectorAll(".meter .cover").forEach(c => c.style.left = level + "%");
-  $("liveVal").textContent = micRunning ? Math.round(level) : "–";
+  $("liveVal").textContent = micRunning ? `${Math.round(level)} · bewertet ${Math.round(robust)}` : "–";
 }
 function renderThresholds(){
   const r = document.documentElement.style;
@@ -942,6 +1249,8 @@ function syncSettings(){
   document.querySelectorAll("#segMode button").forEach(b => b.classList.toggle("on", b.dataset.v === S.mode));
   ["t2","t3","t4"].forEach(k => { $(k).value = S[k]; $(k+"v").textContent = S[k]; });
   $("react").value = S.react; $("reactv").textContent = S.react + " s";
+  $("win").value = S.win; $("winv").textContent = S.win + " s"; $("oneStep").checked = S.oneStep;
+  document.querySelectorAll("#segTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === S.theme));
   $("calm").value = S.calm; $("calmv").textContent = S.calm + " s";
   $("timerOn").checked = S.timerOn; $("timerMin").value = S.timerMin;
   $("g2").value = S.g2; $("g1").value = S.g1; $("redMax").value = S.redMax; $("pauseLabel").value = S.pauseLabel;
@@ -959,6 +1268,10 @@ document.querySelectorAll("#segMode button").forEach(b => b.addEventListener("cl
   S[k] = v; $(k).value = v; $(k+"v").textContent = v; save(); renderThresholds();
 }));
 $("react").addEventListener("input", () => { S.react = +$("react").value; $("reactv").textContent = S.react+" s"; save(); });
+$("win").addEventListener("input", () => { S.win = +$("win").value; $("winv").textContent = S.win+" s"; save(); });
+$("oneStep").addEventListener("change", () => { S.oneStep = $("oneStep").checked; save(); });
+document.querySelectorAll("#segTheme button").forEach(b => b.addEventListener("click", () => { S.theme = b.dataset.v; save(); render(); syncSettings(); }));
+$("tTheme").addEventListener("click", () => { S.theme = isSnow() ? "bat" : "snow"; save(); render(); syncSettings(); });
 $("calm").addEventListener("input", () => { S.calm = +$("calm").value; $("calmv").textContent = S.calm+" s"; save(); });
 $("micTest").addEventListener("click", startMic);
 $("calib").addEventListener("click", async () => {
@@ -1000,6 +1313,7 @@ document.addEventListener("keydown", e => {
   else if (k==="arrowdown") { manualHoldUntil = performance.now()+4000; setStage(Math.max(1, stage-1)); }
   else if (k==="t") $("tDay").click();
   else if (k==="h") $("tHallo").click();
+  else if (k==="s") $("tTheme").click();
   else if (k==="m") $("tMic").click();
   else if (k==="f") toggleFull();
   else if (k==="+") $("gemPlus").click();
